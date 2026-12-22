@@ -1,0 +1,8 @@
+.section {
+  padding: var(--gap) var(--edge);
+}
+
+.wide {
+  max-width: 100rem;
+  margin-inline: auto;
+}

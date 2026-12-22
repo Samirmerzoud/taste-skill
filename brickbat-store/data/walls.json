@@ -1,0 +1,34 @@
+{
+  "milk-float-grand-prix": {
+    "price": 48,
+    "brick": "#DB3F28"
+  },
+  "brass-band-brawl": {
+    "price": 40,
+    "brick": "#1F49B6"
+  },
+  "low-tide-post": {
+    "price": 36,
+    "brick": "#EC5B3B"
+  },
+  "rooftop-pelota": {
+    "price": 30,
+    "brick": "#14585C"
+  },
+  "night-plow": {
+    "price": 24,
+    "brick": "#F2AE24"
+  },
+  "the-tap-shoe-murders": {
+    "price": 18,
+    "brick": "#231719"
+  },
+  "demolition-florist": {
+    "price": 15,
+    "brick": "#E24F86"
+  },
+  "moth-squadron": {
+    "price": 12,
+    "brick": "#DB6C36"
+  }
+}

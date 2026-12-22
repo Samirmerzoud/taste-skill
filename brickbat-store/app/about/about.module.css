@@ -1,0 +1,39 @@
+.about {
+  padding: clamp(2rem, 5vw, 4rem) var(--edge) var(--gap);
+}
+
+.inner {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  max-width: 78rem;
+  margin-inline: auto;
+}
+
+.heading {
+  display: grid;
+  gap: 1rem;
+  max-width: 46rem;
+}
+
+.blocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  gap: 2rem 3rem;
+}
+
+.blocks h2 {
+  font-family: var(--display);
+  font-size: 1.35rem;
+}
+
+.blocks p {
+  margin: 0.55rem 0 0;
+  color: var(--ink-dim);
+}
+
+.link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+}

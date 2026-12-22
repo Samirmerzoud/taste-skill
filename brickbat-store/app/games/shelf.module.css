@@ -1,0 +1,96 @@
+.shelfPage {
+  padding: clamp(2rem, 5vw, 4rem) var(--edge) var(--gap);
+}
+
+.inner {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  max-width: 82rem;
+  margin-inline: auto;
+}
+
+.heading {
+  display: grid;
+  gap: 1rem;
+  max-width: 44rem;
+}
+
+.list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 9rem minmax(min(12rem, 100%), 1fr) minmax(9rem, 16rem) auto;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: center;
+  padding: 1.4rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--navy) 20%, transparent);
+}
+
+.row:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--navy) 20%, transparent);
+}
+
+.thumbLink {
+  display: block;
+}
+
+.thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) - 4px);
+}
+
+.info h2 {
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+}
+
+.info h2 a {
+  text-decoration-color: transparent;
+}
+
+.info h2 a:hover {
+  text-decoration-color: currentColor;
+}
+
+.info p {
+  margin: 0.3rem 0 0;
+  color: var(--ink-dim);
+}
+
+.platforms {
+  font-size: 1rem;
+}
+
+.price {
+  width: 100%;
+}
+
+.floor {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .row {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+  }
+
+  .price {
+    grid-column: 1 / -1;
+    max-height: 4.5rem;
+  }
+
+  .floor {
+    grid-column: 1 / -1;
+  }
+}

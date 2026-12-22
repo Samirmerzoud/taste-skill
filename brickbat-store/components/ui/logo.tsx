@@ -1,3 +1,4 @@
+import styles from "./frame.module.css";
 import { Wordmark } from "./wordmark";
 
 /** The mark: a wall of bricks with one knocked out by the ball. One colour, reads at 16px. */
@@ -26,8 +27,8 @@ export function Mark({ className }: { className?: string }) {
 /** Mark beside the wordmark. */
 export function Logo() {
   return (
-    <span className="logoLockup">
-      <Mark className="logoMark" />
+    <span className={styles.logoLockup}>
+      <Mark className={styles.logoMark} />
       <Wordmark />
     </span>
   );

@@ -15,11 +15,6 @@
   min-height: 2.75rem;
 }
 
-.brand svg {
-  width: clamp(7.5rem, 5rem + 7vw, 10.5rem);
-  height: auto;
-}
-
 .logoLockup {
   display: inline-flex;
   align-items: center;

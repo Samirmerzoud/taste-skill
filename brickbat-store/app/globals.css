@@ -1,0 +1,719 @@
+@layer reset, base, parts;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+
+  body,
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  dl,
+  dd,
+  figure,
+  table {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  img,
+  svg,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
+  button,
+  input,
+  select {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+}
+
+@layer base {
+  :root {
+    --display: "Dela Gothic One", "Arial Black", Impact, sans-serif;
+    --text: "Figtree Variable", "Segoe UI", system-ui, sans-serif;
+
+    --navy: #12203f;
+    --sky: #a9d5f2;
+    --pale: #e6f2fb;
+    --red: #cf3620;
+    --yellow: #f7c843;
+    --paper: #ffffff;
+
+    --ground: var(--paper);
+    --ink: var(--navy);
+    /* Softer than the ink, still past six to one on the page. */
+    --ink-dim: color-mix(in srgb, var(--navy) 74%, white);
+    --brick: #db3f28;
+    --button: var(--navy);
+    --on-button: #ffffff;
+
+    --edge: clamp(1.125rem, 4.6vw, 5.5rem);
+    --gap: clamp(4rem, 8vw, 7.5rem);
+    --settle: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Shape and depth, used everywhere so surfaces feel cut from one sheet. */
+    --radius: 14px;
+    --line: color-mix(in srgb, var(--navy) 16%, transparent);
+    --shadow-1: 0 1px 2px rgb(18 32 63 / 0.08), 0 2px 6px rgb(18 32 63 / 0.06);
+    --shadow-2: 0 2px 4px rgb(18 32 63 / 0.08), 0 10px 24px rgb(18 32 63 / 0.1);
+    --shadow-3: 0 4px 8px rgb(18 32 63 / 0.1), 0 24px 48px rgb(18 32 63 / 0.14);
+
+    /*
+     * 60 / 30 / 10: sixty percent light grounds (paper, sky, pale) carry the
+     * pages, thirty percent navy blocks (hero band, round section, ticker,
+     * footer) give the rhythm, ten percent brick stays the accent — prices,
+     * pips, bars, focus. Nothing else gets a colour.
+     */
+
+    color-scheme: light;
+  }
+
+  html.held {
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--text);
+    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    font-weight: 450;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 1.05rem + 4.4vw, 4.875rem);
+  }
+
+  h2 {
+    font-size: clamp(1.875rem, 1.1rem + 2.9vw, 3.5rem);
+  }
+
+  @media (max-width: 430px) {
+    h1 {
+      font-size: clamp(1.75rem, 7.4vw, 2.25rem);
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 6.4vw, 1.875rem);
+    }
+  }
+
+  h3 {
+    font-size: 1.375rem;
+    line-height: 1.15;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 0.1em;
+    text-underline-offset: 0.22em;
+  }
+
+  a:hover {
+    text-decoration-thickness: 0.18em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--yellow);
+    color: var(--navy);
+  }
+}
+
+@layer parts {
+  /* A button is a brick: it has a front face, and it goes down when pressed. */
+  .button {
+    --lift: 0.32em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.7rem 1.35rem;
+    border: 0;
+    border-radius: 12px;
+    background: var(--button);
+    color: var(--on-button);
+    box-shadow: 0 var(--lift) 0 color-mix(in srgb, var(--button) 62%, black);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transform: translateY(calc(var(--lift) * -1));
+    transition:
+      transform 90ms ease-out,
+      box-shadow 90ms ease-out,
+      background-color 140ms ease-out;
+  }
+
+  .button:hover {
+    background: color-mix(in srgb, var(--button) 88%, white);
+  }
+
+  .button:active {
+    box-shadow: 0 0 0 color-mix(in srgb, var(--button) 62%, black);
+    transform: none;
+  }
+
+  .button:focus-visible {
+    border-radius: 12px;
+  }
+
+  .button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .button.quiet {
+    background: color-mix(in srgb, var(--ground) 82%, white);
+    color: var(--ink);
+    box-shadow: 0 var(--lift) 0 color-mix(in srgb, var(--ground) 80%, var(--ink));
+  }
+
+  .button.quiet:hover {
+    background: color-mix(in srgb, var(--ground) 60%, white);
+  }
+
+  .button.quiet:active {
+    box-shadow: 0 0 0 transparent;
+  }
+
+  [data-scheme="dark"] .button.quiet {
+    background: color-mix(in srgb, var(--ground) 84%, white);
+    box-shadow: 0 var(--lift) 0 color-mix(in srgb, var(--ground) 60%, black);
+  }
+
+  .icon {
+    flex: none;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 20;
+    padding: 0.75rem 1.1rem;
+    border-radius: 10px;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+    transform: translateY(-200%);
+  }
+
+  .skip:focus {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ---- page motion: direction, anchored header, shared covers ---- */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+}
+
+::view-transition-old(.nav-forward) {
+  --slide-offset: -56px;
+  animation:
+    150ms ease-in both fade reverse,
+    380ms ease-in-out both slide reverse;
+}
+
+::view-transition-new(.nav-forward) {
+  --slide-offset: 56px;
+  animation:
+    200ms ease-out 140ms both fade,
+    380ms ease-in-out both slide;
+}
+
+::view-transition-old(.nav-back) {
+  --slide-offset: 56px;
+  animation:
+    150ms ease-in both fade reverse,
+    380ms ease-in-out both slide reverse;
+}
+
+::view-transition-new(.nav-back) {
+  --slide-offset: -56px;
+  animation:
+    200ms ease-out 140ms both fade,
+    380ms ease-in-out both slide;
+}
+
+@keyframes slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* ---- motion tokens ---- */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---- reveal: armed by JS, visible without it ---- */
+.armed {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.8s var(--ease-out) var(--d, 0ms),
+    transform 0.8s var(--ease-out) var(--d, 0ms);
+}
+
+.armed.in {
+  opacity: 1;
+  transform: none;
+}
+
+[data-stagger].armed > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out);
+}
+
+[data-stagger].armed.in > * {
+  opacity: 1;
+  transform: none;
+}
+
+[data-stagger].armed > *:nth-child(1) { transition-delay: 40ms; }
+[data-stagger].armed > *:nth-child(2) { transition-delay: 110ms; }
+[data-stagger].armed > *:nth-child(3) { transition-delay: 180ms; }
+[data-stagger].armed > *:nth-child(4) { transition-delay: 250ms; }
+[data-stagger].armed > *:nth-child(5) { transition-delay: 320ms; }
+[data-stagger].armed > *:nth-child(6) { transition-delay: 390ms; }
+[data-stagger].armed > *:nth-child(7) { transition-delay: 460ms; }
+[data-stagger].armed > *:nth-child(8) { transition-delay: 530ms; }
+[data-stagger].armed > *:nth-child(9) { transition-delay: 600ms; }
+[data-stagger].armed > *:nth-child(10) { transition-delay: 670ms; }
+[data-stagger].armed > *:nth-child(11) { transition-delay: 740ms; }
+[data-stagger].armed > *:nth-child(12) { transition-delay: 810ms; }
+
+/* ---- buttons respond to the hand ---- */
+.button,
+.button.quiet {
+  transition:
+    transform 0.25s var(--ease-spring),
+    box-shadow 0.25s var(--ease-out),
+    background-color 0.2s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover,
+  .button.quiet:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 -2px color-mix(in srgb, var(--navy) 35%, transparent);
+  }
+}
+
+.button:active,
+.button.quiet:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* ---- sections keep clear of the sticky-less header when jumped to ---- */
+section[id] {
+  scroll-margin-top: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .armed,
+  [data-stagger].armed > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .button,
+  .button.quiet {
+    transition: none;
+  }
+}
+
+/* ---- a paper grain so flat colours read as material ---- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- scroll progress, brick, transform only ---- */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.progress > div {
+  display: block;
+  height: 100%;
+  background: var(--brick);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ---- added-to-bag toast ---- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.4rem;
+  z-index: 60;
+  translate: -50% 0;
+  padding: 0.8rem 1.3rem;
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: var(--shadow-3);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.35s var(--settle),
+    transform 0.35s var(--settle);
+  pointer-events: none;
+}
+
+.toast[data-show] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- command palette ---- */
+.palette {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(34rem, calc(100vw - 2rem));
+  width: 100%;
+}
+
+.palette::backdrop {
+  background: rgb(18 32 63 / 0.55);
+}
+
+.palettePanel {
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-3);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.palettePanel input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 1.1rem 1.3rem;
+  font: inherit;
+  font-size: 1.125rem;
+  outline-offset: -3px;
+}
+
+.palettePanel ul {
+  max-height: min(50vh, 22rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem;
+}
+
+.palettePanel li a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: calc(var(--radius) - 5px);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.palettePanel li a:hover,
+.palettePanel li a[data-active] {
+  background: color-mix(in srgb, var(--sky) 45%, var(--paper));
+}
+
+.palettePanel li a span {
+  color: var(--ink-dim);
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+}
+
+.palettePanel p {
+  padding: 1.1rem 1.3rem;
+  color: var(--ink-dim);
+}
+
+.paletteHint {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .paletteHint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.2rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-dim);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .paletteHint:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .paletteHint kbd {
+    font: inherit;
+    font-size: 0.8rem;
+    padding: 0.05rem 0.35rem;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+  }
+}
+
+/* ---- sticky buy bar, phone only, game pages only ---- */
+.stickyBar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  #game .stickyBar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem var(--edge) calc(0.7rem + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -8px 24px rgb(18 32 63 / 0.1);
+  }
+
+  #game .stickyBar b {
+    font-family: var(--display);
+    font-size: 1.35rem;
+    font-weight: 400;
+  }
+
+  #game .stickyBar .button {
+    min-height: 2.9rem;
+    padding-block: 0.5rem;
+  }
+}
+
+/* ---- bars grow with the reveal (transform only) ---- */
+[data-stagger].armed [data-grow] {
+  transform: scaleX(0);
+}
+
+[data-stagger].armed[data-in] [data-grow] {
+  transition: transform 0.9s var(--settle) calc(var(--i, 0) * 55ms + 0.15s);
+}
+
+[data-stagger].armed[data-in] [data-grow] {
+  transform: scaleX(var(--fill, 1));
+}
+
+/* ---- shelf cards step in one after another ---- */
+[data-stagger].armed [data-rise] {
+  opacity: 0;
+}
+
+[data-stagger].armed[data-in] [data-rise] {
+  animation: riseUp 0.7s var(--settle) both;
+  animation-delay: calc(var(--i, 0) * 65ms + 0.12s);
+}
+
+@keyframes riseUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- magnetic buttons compose with the brick lift ---- */
+.button {
+  --mx: 0px;
+  --my: 0px;
+  transform: translate(var(--mx), calc(var(--lift) * -1 + var(--my)));
+}
+
+.button:active {
+  transform: translate(var(--mx), var(--my));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress,
+  .toast {
+    transition: none;
+  }
+
+  [data-stagger].armed [data-grow],
+  [data-stagger].armed[data-in] [data-grow] {
+    transition: none;
+    transform: scaleX(var(--fill, 1));
+  }
+
+  [data-stagger].armed [data-rise],
+  [data-stagger].armed[data-in] [data-rise] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .button {
+    --mx: 0px;
+    --my: 0px;
+  }
+}

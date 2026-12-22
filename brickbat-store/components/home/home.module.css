@@ -1,0 +1,730 @@
+.section {
+  padding: var(--gap) var(--edge);
+}
+
+.inner {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  max-width: 100rem;
+  margin-inline: auto;
+}
+
+.heading {
+  display: grid;
+  gap: 1rem;
+  max-width: 46rem;
+}
+
+.aside {
+  margin: 0;
+}
+
+.aside a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* The opening: heading, the wall, the terms, the button. */
+
+.hero {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vh, 2.5rem);
+  min-height: calc(100svh - 5.5rem);
+  padding: clamp(1.5rem, 3.5vh, 3rem) var(--edge) clamp(1.5rem, 3vh, 2.5rem);
+}
+
+.heroTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(min(16rem, 100%), 0.65fr);
+  gap: 1.5rem 3rem;
+  align-items: end;
+}
+
+.heroNote {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.heroStage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem clamp(1rem, 4vw, 2.5rem);
+  align-items: end;
+  justify-content: center;
+  align-self: center;
+}
+
+.heroStage > div:first-child {
+  width: min(100%, 56rem);
+}
+
+.heroPrice {
+  margin: 0;
+  font-family: var(--display);
+  font-size: min(8vw, 7.5rem);
+  line-height: 1;
+  white-space: nowrap;
+  view-transition-name: hero-price;
+}
+
+.heroPrice span {
+  margin-right: 0.5rem;
+  font-family: var(--text);
+  font-size: 1.125rem;
+  font-weight: 700;
+  vertical-align: 0.5em;
+}
+
+.heroTerms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem 3rem;
+  align-items: end;
+}
+
+.heroTerms dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: 0.8rem 2.5rem;
+  margin: 0;
+}
+
+.heroTerms dt {
+  font-size: 1rem;
+}
+
+.heroTerms dd {
+  margin: 0.1rem 0 0;
+  font-family: var(--display);
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.heroTerms > div {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.heroFine {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ink-dim);
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-rows: auto auto auto;
+    min-height: auto;
+  }
+
+  .heroTop {
+    grid-template-columns: 1fr;
+  }
+
+  .heroStage {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .heroPrice {
+    font-size: min(16vw, 5rem);
+  }
+
+  .heroTerms {
+    grid-template-columns: 1fr;
+  }
+
+  .heroTerms > div {
+    display: grid;
+    gap: 0.8rem;
+  }
+}
+
+/* The shelf */
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 2rem);
+}
+
+.game {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.cover {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--brick, #e8562a) 12%, var(--paper));
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 240ms ease;
+}
+
+.cover:hover img {
+  transform: scale(1.02);
+}
+
+.cover span {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: calc(var(--radius) - 4px);
+  background: color-mix(in srgb, var(--navy) 84%, transparent);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  backdrop-filter: blur(6px);
+}
+
+.genre {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 1rem;
+}
+
+.game svg {
+  width: 100%;
+  height: auto;
+  max-height: 4.5rem;
+}
+
+/* The sweep */
+
+.ticker {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+  color: #fff;
+  padding-block: 1.05rem;
+  border-block: 4px solid color-mix(in srgb, var(--brick) 72%, var(--navy));
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  animation: tickerMove 46s linear infinite;
+}
+
+.ticker[data-paused] .track {
+  animation-play-state: paused;
+}
+
+.track p {
+  display: flex;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 2.2vw, 1.7rem);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.track span {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.track span::after {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--brick);
+}
+
+.tickerPause {
+  position: absolute;
+  inset: 0 0 0 auto;
+  padding-inline: 1.1rem;
+  background: linear-gradient(90deg, transparent, var(--navy) 34%);
+  color: #fff;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tickerPause:hover {
+  text-decoration: underline;
+}
+
+@keyframes tickerMove {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+
+  .tickerPause {
+    display: none;
+  }
+}
+
+.sweep {
+  display: grid;
+  grid-template-columns: minmax(min(15rem, 100%), 0.8fr) minmax(0, 2fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.legend {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.25rem;
+}
+
+.legend span {
+  color: var(--ink-dim);
+}
+
+.chart {
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem) 1rem;
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.sweepLine {
+  position: relative;
+  height: clamp(11rem, 22vw, 17rem);
+  border-bottom: 3px solid var(--brick);
+}
+
+.sweepLine i {
+  position: absolute;
+  bottom: -0.6rem;
+  left: var(--at);
+  width: 1px;
+  height: 0.55rem;
+  background: color-mix(in srgb, var(--navy) 35%, transparent);
+}
+
+.sweepLine i.tick {
+  bottom: -0.75rem;
+  height: 0.8rem;
+  background: var(--navy);
+}
+
+.sweepLine b {
+  position: absolute;
+  left: var(--at);
+  bottom: calc(0.5rem + var(--row) * 1.55rem);
+  width: 0.62rem;
+  height: 0.36rem;
+  border-radius: 2px;
+  background: var(--brick);
+  transform: translateX(-50%) rotate(-6deg);
+}
+
+.sweepLine b.burst {
+  background: var(--navy);
+}
+
+.sweepAxis {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.9rem 0 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-dim);
+}
+
+/* The digits */
+
+.bars {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 3.5rem;
+  gap: 1rem;
+  align-items: center;
+}
+
+.bars li > span {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.bar {
+  height: 1.4rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brick) 14%, var(--paper));
+}
+
+.bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brick);
+  transform: scaleX(var(--fill, 1));
+  transform-origin: left;
+}
+
+.bars b {
+  font-variant-numeric: tabular-nums;
+}
+
+.bars li.mark > span {
+  color: var(--brick);
+}
+
+/* What a round is like */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1.5rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 1rem;
+  border-top: 3px solid var(--brick);
+}
+
+.steps strong {
+  font-family: var(--display);
+  font-size: 1.25rem;
+}
+
+.steps span {
+  color: var(--ink-dim);
+}
+
+.still {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.still img {
+  display: block;
+  width: min(100%, 62rem);
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.still figcaption {
+  color: var(--ink-dim);
+}
+
+/* Two ways */
+
+.ways {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(min(17rem, 100%), 0.9fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.wayArt img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.wayList {
+  display: grid;
+  gap: 1.75rem;
+  align-content: center;
+}
+
+.wayList h3 {
+  font-family: var(--display);
+  font-size: 1.5rem;
+}
+
+.wayList p {
+  margin: 0.4rem 0 0;
+  color: var(--ink-dim);
+}
+
+.wayList label {
+  margin-top: 0.9rem;
+}
+
+.wayList [role="status"] {
+  min-height: 1.4em;
+  margin: 0.5rem 0 0;
+}
+
+.wayPrice {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.wayPrice svg {
+  flex: none;
+  width: min(38vw, 20rem);
+  height: auto;
+}
+
+.wayPrice p {
+  margin: 0;
+}
+
+/* The floors */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+}
+
+.table thead th {
+  border-bottom: 3px solid var(--navy);
+  color: var(--ink-dim);
+  font-size: 1rem;
+}
+
+.table tbody th {
+  font-size: 1.125rem;
+}
+
+.table tbody tr + tr th,
+.table tbody tr + tr td {
+  border-top: 1px solid color-mix(in srgb, var(--navy) 18%, transparent);
+}
+
+.table td:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+.floor {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.floor > div {
+  width: 7.5rem;
+  flex: none;
+}
+
+@media (max-width: 820px) {
+  .sweep,
+  .ways {
+    grid-template-columns: 1fr;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+  }
+
+  .table tr {
+    padding: 1rem 0;
+    border-top: 1px solid color-mix(in srgb, var(--navy) 18%, transparent);
+  }
+
+  .table th,
+  .table td {
+    padding: 0.15rem 0;
+    border: 0;
+  }
+
+  .table td::before {
+    content: attr(data-label) " ";
+    color: var(--ink-dim);
+  }
+
+  .table tbody th {
+    margin-bottom: 0.35rem;
+  }
+}
+
+/* Questions */
+
+.closing {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  justify-items: start;
+}
+
+@media (max-width: 560px) {
+  .closing {
+    grid-template-columns: 1fr;
+  }
+}
+
+.questions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  gap: 2rem 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.questions h3 {
+  font-family: var(--display);
+  font-size: 1.25rem;
+}
+
+.questions p {
+  margin: 0.5rem 0 0;
+  color: var(--ink-dim);
+}
+
+/* ---- the opening arrives in order: words, wall, terms ---- */
+.heroTop,
+.heroStage,
+.heroTerms {
+  animation: riseIn 0.9s var(--ease-out) both;
+}
+
+.heroStage {
+  animation-delay: 0.14s;
+}
+
+.heroTerms {
+  animation-delay: 0.28s;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroTop,
+  .heroStage,
+  .heroTerms {
+    animation: none;
+  }
+}
+
+/* ---- the round section is the page's navy third ---- */
+.roundBand {
+  background: var(--navy);
+  color: #fff;
+}
+
+.roundBand .heading p,
+.roundBand figcaption,
+.roundBand .aside,
+.roundBand .steps span {
+  color: color-mix(in srgb, #fff 76%, var(--navy));
+}
+
+.roundBand .aside a {
+  color: #fff;
+}
+
+/* Bento: one big card, a pair, a row of three, and a wide closer. */
+.roundBand .steps {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.roundBand .steps li {
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-top: 3px solid var(--brick);
+  border-radius: var(--radius);
+  padding: 1.3rem 1.4rem;
+}
+
+.roundBand .steps li:nth-child(1) {
+  grid-column: span 4;
+}
+
+.roundBand .steps li:nth-child(1) strong {
+  font-size: clamp(1.05rem, 2.6vw + 0.6rem, 2.3rem);
+}
+
+.roundBand .steps li:nth-child(2) {
+  grid-column: span 2;
+}
+
+.roundBand .steps li:nth-child(3),
+.roundBand .steps li:nth-child(4),
+.roundBand .steps li:nth-child(5) {
+  grid-column: span 2;
+}
+
+.roundBand .steps li:nth-child(6) {
+  grid-column: span 6;
+}
+
+@media (max-width: 800px) {
+  .roundBand .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .roundBand .steps li {
+    min-width: 0;
+    padding: 1rem;
+  }
+
+  .roundBand .steps li:nth-child(1),
+  .roundBand .steps li:nth-child(2),
+  .roundBand .steps li:nth-child(3),
+  .roundBand .steps li:nth-child(4),
+  .roundBand .steps li:nth-child(5),
+  .roundBand .steps li:nth-child(6) {
+    grid-column: auto;
+  }
+}

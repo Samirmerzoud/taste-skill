@@ -1,0 +1,115 @@
+.how {
+  padding: clamp(2rem, 5vw, 4rem) var(--edge) var(--gap);
+}
+
+.inner {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  max-width: 76rem;
+  margin-inline: auto;
+}
+
+.heading {
+  display: grid;
+  gap: 1rem;
+  max-width: 46rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 1.75rem 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+  padding-top: 1.1rem;
+  border-top: 3px solid var(--brick);
+  counter-increment: step;
+}
+
+.steps strong {
+  font-family: var(--display);
+  font-size: 1.3rem;
+}
+
+.steps span {
+  color: var(--ink-dim);
+}
+
+.controls {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 52rem;
+}
+
+.controls h2 {
+  font-family: var(--display);
+  font-size: 1.75rem;
+}
+
+.controls table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.controls th,
+.controls td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.controls thead th {
+  border-bottom: 3px solid var(--navy);
+  color: var(--ink-dim);
+  font-size: 1rem;
+}
+
+.controls tbody th {
+  width: 38%;
+  font-size: 1.05rem;
+}
+
+.controls tbody tr + tr th,
+.controls tbody tr + tr td {
+  border-top: 1px solid color-mix(in srgb, var(--navy) 18%, transparent);
+}
+
+.link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .controls thead {
+    display: none;
+  }
+
+  .controls table,
+  .controls tbody,
+  .controls tr,
+  .controls th,
+  .controls td {
+    display: block;
+  }
+
+  .controls tr {
+    padding: 0.9rem 0;
+    border-top: 1px solid color-mix(in srgb, var(--navy) 18%, transparent);
+  }
+
+  .controls th,
+  .controls td {
+    padding: 0.1rem 0;
+    border: 0;
+  }
+}

@@ -5,6 +5,10 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/ui/footer";
 import { Header } from "@/components/ui/header";
+import { Progress } from "@/components/ui/progress";
+import { BagToast } from "@/components/ui/toast";
+import { Palette } from "@/components/ui/palette";
+import { Magnetic } from "@/components/ui/magnetic";
 
 const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -34,11 +38,15 @@ export default function Layout({ children }: { children: ReactNode }) {
         <a className="skip" href="#main">
           Skip to the content
         </a>
+        <Progress />
         <Header />
         <main id="main" tabIndex={-1}>
           {children}
         </main>
         <Footer />
+        <BagToast />
+        <Palette />
+        <Magnetic />
       </body>
     </html>
   );

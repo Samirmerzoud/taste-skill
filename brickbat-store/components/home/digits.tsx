@@ -27,11 +27,15 @@ export async function Digits() {
           </p>
         </div>
         <ul className={styles.bars}>
-          {rows.map((row) => (
-            <li key={row.digit} className={row.digit === easiest.digit || row.digit === hardest.digit ? styles.mark : undefined}>
+          {rows.map((row, index) => (
+            <li
+              key={row.digit}
+              className={row.digit === easiest.digit || row.digit === hardest.digit ? styles.mark : undefined}
+              style={{ "--i": index } as CSSProperties}
+            >
               <span>{row.digit}</span>
               <div className={styles.bar}>
-                <i style={{ "--fill": `${row.average}%` } as CSSProperties} />
+                <i data-grow style={{ "--fill": row.average / 100 } as CSSProperties} />
               </div>
               <b>{row.average}%</b>
             </li>

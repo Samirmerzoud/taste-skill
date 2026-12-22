@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageShift } from "@/components/ui/page-shift";
 import path from "node:path";
 import Link from "next/link";
-import { PriceNote, RoundActions, WallBox } from "@/components/round/round-parts";
+import { PriceNote, RoundActions, StickyBar, WallBox } from "@/components/round/round-parts";
 import { RoundStage } from "@/components/round/round-stage";
 import { ViewTransition } from "react";
 import { Art } from "@/components/ui/art";
@@ -40,6 +40,7 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
   <PageShift>
     <>
       <RoundStage game={game} id="game" className={styles.hero}>
+        <StickyBar />
         <Reveal className={styles.head}>
           <div className={styles.text}>
             <h1>{game.title}</h1>

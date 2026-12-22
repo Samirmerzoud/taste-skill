@@ -99,3 +99,22 @@ export function RoundActions() {
     </div>
   );
 }
+
+/** Phone-only shortcut to the price and the one action that matters. */
+export function StickyBar() {
+  const { price, held, play, buy } = useRound();
+  return (
+    <div className="stickyBar">
+      <b>{money(price)}</b>
+      {held ? (
+        <button type="button" className="button" onClick={buy}>
+          Buy for {money(price)}
+        </button>
+      ) : (
+        <button type="button" className="button" onClick={() => play()}>
+          Play this price
+        </button>
+      )}
+    </div>
+  );
+}

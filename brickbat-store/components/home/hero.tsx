@@ -2,6 +2,7 @@ import { FEATURED, getGame } from "@/lib/games";
 import { money } from "@/lib/money";
 import { RoundStage } from "@/components/round/round-stage";
 import { RoundActions, WallBox } from "@/components/round/round-parts";
+import { CountUp } from "@/components/ui/count-up";
 import styles from "./home.module.css";
 
 export function Hero() {
@@ -15,7 +16,7 @@ export function Hero() {
       <div className={styles.heroStage}>
         <WallBox />
         <p className={styles.heroPrice}>
-          <span>Now</span> {money(game.price * 100)}
+          <span>Now</span> <CountUp to={game.price} />
         </p>
       </div>
       <div className={styles.heroTerms}>

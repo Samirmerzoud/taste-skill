@@ -17,6 +17,10 @@ export function Header() {
         <Link href="/#questions" className={styles.wide}>
           Questions
         </Link>
+        <button type="button" className="paletteHint" data-open-palette>
+          Search <kbd aria-hidden="true">Ctrl K</kbd>
+          <span className="sr-only">opens the game finder</span>
+        </button>
         <BagLink />
       </nav>
     </header>

@@ -30,6 +30,7 @@ export function Reveal({
         for (const entry of entries) {
           if (entry.isIntersecting) {
             el.classList.add("in");
+            el.setAttribute("data-in", "");
             io.disconnect();
           }
         }

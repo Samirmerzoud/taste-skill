@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { GAMES } from "@/lib/games";
 import { PriceWall } from "@/components/ui/price-wall";
-import { ViewTransition } from "react";
+import { ViewTransition, type CSSProperties } from "react";
 import { Art } from "@/components/ui/art";
 import styles from "./home.module.css";
 import { Reveal } from "@/components/ui/reveal";
@@ -19,8 +19,13 @@ export function Shelf() {
           </p>
         </div>
         <ul className={styles.shelf}>
-          {GAMES.map((game) => (
-            <li key={game.slug} className={styles.game}>
+          {GAMES.map((game, index) => (
+            <li
+              key={game.slug}
+              className={styles.game}
+              data-rise
+              style={{ "--i": index } as CSSProperties}
+            >
               <Tilt>
                 <Link
                   href={`/games/${game.slug}/`}

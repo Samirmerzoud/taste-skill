@@ -9,7 +9,7 @@ import { Reveal } from "@/components/ui/reveal";
 export function Rounds() {
   const game = getGame(FEATURED);
   return (
-    <section id="round" className={styles.section} aria-labelledby="round-title">
+    <section id="round" className={`${styles.section} ${styles.roundBand}`} aria-labelledby="round-title">
       <Reveal className={styles.inner} stagger>
         <div className={styles.heading}>
           <h2 id="round-title">What one round is like</h2>

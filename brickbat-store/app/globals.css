@@ -80,6 +80,20 @@
     --gap: clamp(4rem, 8vw, 7.5rem);
     --settle: cubic-bezier(0.16, 1, 0.3, 1);
 
+    /* Shape and depth, used everywhere so surfaces feel cut from one sheet. */
+    --radius: 14px;
+    --line: color-mix(in srgb, var(--navy) 16%, transparent);
+    --shadow-1: 0 1px 2px rgb(18 32 63 / 0.08), 0 2px 6px rgb(18 32 63 / 0.06);
+    --shadow-2: 0 2px 4px rgb(18 32 63 / 0.08), 0 10px 24px rgb(18 32 63 / 0.1);
+    --shadow-3: 0 4px 8px rgb(18 32 63 / 0.1), 0 24px 48px rgb(18 32 63 / 0.14);
+
+    /*
+     * 60 / 30 / 10: sixty percent light grounds (paper, sky, pale) carry the
+     * pages, thirty percent navy blocks (hero band, round section, ticker,
+     * footer) give the rhythm, ten percent brick stays the accent — prices,
+     * pips, bars, focus. Nothing else gets a colour.
+     */
+
     color-scheme: light;
   }
 
@@ -442,5 +456,264 @@ section[id] {
   .button,
   .button.quiet {
     transition: none;
+  }
+}
+
+/* ---- a paper grain so flat colours read as material ---- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- scroll progress, brick, transform only ---- */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.progress > div {
+  display: block;
+  height: 100%;
+  background: var(--brick);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ---- added-to-bag toast ---- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.4rem;
+  z-index: 60;
+  translate: -50% 0;
+  padding: 0.8rem 1.3rem;
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: var(--shadow-3);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.35s var(--settle),
+    transform 0.35s var(--settle);
+  pointer-events: none;
+}
+
+.toast[data-show] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- command palette ---- */
+.palette {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(34rem, calc(100vw - 2rem));
+  width: 100%;
+}
+
+.palette::backdrop {
+  background: rgb(18 32 63 / 0.55);
+}
+
+.palettePanel {
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-3);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.palettePanel input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 1.1rem 1.3rem;
+  font: inherit;
+  font-size: 1.125rem;
+  outline-offset: -3px;
+}
+
+.palettePanel ul {
+  max-height: min(50vh, 22rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem;
+}
+
+.palettePanel li a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: calc(var(--radius) - 5px);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.palettePanel li a:hover,
+.palettePanel li a[data-active] {
+  background: color-mix(in srgb, var(--sky) 45%, var(--paper));
+}
+
+.palettePanel li a span {
+  color: var(--ink-dim);
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+}
+
+.palettePanel p {
+  padding: 1.1rem 1.3rem;
+  color: var(--ink-dim);
+}
+
+.paletteHint {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .paletteHint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.2rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-dim);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .paletteHint:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .paletteHint kbd {
+    font: inherit;
+    font-size: 0.8rem;
+    padding: 0.05rem 0.35rem;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+  }
+}
+
+/* ---- sticky buy bar, phone only, game pages only ---- */
+.stickyBar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  #game .stickyBar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem var(--edge) calc(0.7rem + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -8px 24px rgb(18 32 63 / 0.1);
+  }
+
+  #game .stickyBar b {
+    font-family: var(--display);
+    font-size: 1.35rem;
+    font-weight: 400;
+  }
+
+  #game .stickyBar .button {
+    min-height: 2.9rem;
+    padding-block: 0.5rem;
+  }
+}
+
+/* ---- bars grow with the reveal (transform only) ---- */
+[data-stagger].armed [data-grow] {
+  transform: scaleX(0);
+}
+
+[data-stagger].armed[data-in] [data-grow] {
+  transition: transform 0.9s var(--settle) calc(var(--i, 0) * 55ms + 0.15s);
+}
+
+[data-stagger].armed[data-in] [data-grow] {
+  transform: scaleX(var(--fill, 1));
+}
+
+/* ---- shelf cards step in one after another ---- */
+[data-stagger].armed [data-rise] {
+  opacity: 0;
+}
+
+[data-stagger].armed[data-in] [data-rise] {
+  animation: riseUp 0.7s var(--settle) both;
+  animation-delay: calc(var(--i, 0) * 65ms + 0.12s);
+}
+
+@keyframes riseUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- magnetic buttons compose with the brick lift ---- */
+.button {
+  --mx: 0px;
+  --my: 0px;
+  transform: translate(var(--mx), calc(var(--lift) * -1 + var(--my)));
+}
+
+.button:active {
+  transform: translate(var(--mx), var(--my));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress,
+  .toast {
+    transition: none;
+  }
+
+  [data-stagger].armed [data-grow],
+  [data-stagger].armed[data-in] [data-grow] {
+    transition: none;
+    transform: scaleX(var(--fill, 1));
+  }
+
+  [data-stagger].armed [data-rise],
+  [data-stagger].armed[data-in] [data-rise] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .button {
+    --mx: 0px;
+    --my: 0px;
   }
 }
